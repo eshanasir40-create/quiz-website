@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevQuiz: a timed multiple-choice quiz on HTML, CSS, JavaScript and Git.">
+  <title>DevQuiz | Web Development Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="DevQuiz home"><span class="mark">DQ</span><span>DevQuiz</span></a>
+    <button id="theme-btn" class="link-btn" type="button">Dark mode</button>
+  </header>
+
+  <main class="wrap">
+    <!-- Start -->
+    <section id="start-screen" class="start" aria-labelledby="start-title">
+      <div>
+        <p class="eyebrow">Web development assessment</p>
+        <h1 id="start-title">Check how well you know the web stack.</h1>
+        <p class="lead">Answer timed multiple-choice questions on HTML, CSS, JavaScript and Git. You can move between questions and change answers until you finish.</p>
+        <fieldset class="seg">
+          <legend>Choose a topic</legend>
+          <label><input type="radio" name="topic" value="All" checked><span>All topics</span></label>
+          <label><input type="radio" name="topic" value="HTML"><span>HTML</span></label>
+          <label><input type="radio" name="topic" value="CSS"><span>CSS</span></label>
+          <label><input type="radio" name="topic" value="JavaScript"><span>JavaScript</span></label>
+          <label><input type="radio" name="topic" value="Git"><span>Git</span></label>
+        </fieldset>
+        <button id="start-btn" class="btn primary" type="button">Start quiz</button>
+      </div>
+      <aside class="card details" aria-label="Quiz details">
+        <h2>Quiz details</h2>
+        <dl>
+          <div><dt>Questions</dt><dd id="info-q">10</dd></div>
+          <div><dt>Time limit</dt><dd id="info-t">05:00</dd></div>
+          <div><dt>Format</dt><dd>Multiple choice</dd></div>
+          <div><dt>Best score</dt><dd id="best">--</dd></div>
+        </dl>
+        <p class="note">Shortcuts: keys 1-4 to answer, arrow keys to move.</p>
+      </aside>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz-screen" class="quiz" aria-labelledby="question-text" hidden>
+      <aside class="card side" aria-label="Quiz status">
+        <span class="label">Time left</span>
+        <span id="timer" class="timer" role="timer">05:00</span>
+        <p id="progress-text" class="progress-text">Question 1 of 10</p>
+        <div class="bar" aria-hidden="true"><div id="progress-bar"></div></div>
+        <span class="label">Questions</span>
+        <div id="dots" class="dots"></div>
+        <button id="finish-btn" class="btn block" type="button">Finish quiz</button>
+      </aside>
+      <article class="card panel">
+        <p id="q-cat" class="tag"></p>
+        <h2 id="question-text"></h2>
+        <div id="options" class="options" role="group" aria-label="Answer options"></div>
+        <div class="nav">
+          <button id="prev-btn" class="btn" type="button">Previous</button>
+          <button id="next-btn" class="btn primary" type="button">Next</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Results -->
+    <section id="result-screen" class="results" aria-labelledby="result-title" hidden>
+      <div class="card score-card">
+        <div class="ring" aria-live="polite">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle id="ring" class="ring-fg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-text"><b id="percent">0%</b><small id="score-text">0 / 10</small></div>
+        </div>
+        <div>
+          <h2 id="result-title">Quiz complete</h2>
+          <p id="result-note" class="lead"></p>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div class="card"><dt>Total</dt><dd id="r-total">0</dd></div>
+        <div class="card"><dt>Correct</dt><dd id="r-correct" class="good">0</dd></div>
+        <div class="card"><dt>Incorrect</dt><dd id="r-wrong" class="bad">0</dd></div>
+        <div class="card"><dt>Unanswered</dt><dd id="r-skipped">0</dd></div>
+      </dl>
+
+      <div class="card review">
+        <h3>Answer summary</h3>
+        <div class="filters" role="group" aria-label="Filter answers">
+          <button class="pill active" data-f="all" type="button">All</button>
+          <button class="pill" data-f="right" type="button">Correct</button>
+          <button class="pill" data-f="wrong" type="button">Incorrect</button>
+          <button class="pill" data-f="skipped" type="button">Unanswered</button>
+        </div>
+        <ol id="summary" class="summary"></ol>
+      </div>
+
+      <div class="actions">
+        <button id="home-btn" class="btn" type="button">Change topic</button>
+        <button id="restart-btn" class="btn primary" type="button">Restart quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">DevQuiz · Built with HTML, CSS and JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
